@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, useCallback } from "react";
-import api from "@/app/api/axios";
+import api from "@/app/previewClient";
 import { useToast } from "@/components/Toats";
 import usePaginationFilter from "@/app/hooks/usePaginationFilter";
 
@@ -15,7 +15,7 @@ function toUpperObj(obj) {
   };
 }
 
-// Helper untuk pesan error yang lebih konsisten (axios-friendly)
+// Helper untuk pesan error yang lebih konsisten
 function getErrorMessage(err, fallback = "Terjadi kesalahan.") {
   const status = err?.response?.status;
   const serverMsg =
@@ -72,7 +72,6 @@ export default function UseMasterPoint({ role = "mahasiswa" } = {}) {
 
       const res = await api.get("/masterpoin");
 
-      // Aman kalau backend kadang balikin { data: [...] }
       const serverData = Array.isArray(res.data)
         ? res.data
         : res.data?.data || [];

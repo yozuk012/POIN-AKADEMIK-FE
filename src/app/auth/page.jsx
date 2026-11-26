@@ -1,8 +1,6 @@
 "use client";
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
-import Cookies from "js-cookie";
-import api from "@/app/api/axios";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -15,34 +13,18 @@ export default function LoginPage() {
     setError("");
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-    setError("");
-    setLoading(true); // Ini akan memicu perubahan tampilan pada tombol
 
-    try {
-      const res = await api.post("/auth/login", formData);
-      const data = res.data;
-
-      if (data.role) {
-        Cookies.set("user_role", data.role, { expires: 1 });
-      }
-
-      if (data.role === "admin") {
-        router.replace("/admin/dashboard");
-      } else {
-        router.replace("/mahasiswa/dashboard");
-      }
-      // Loading tetap true agar tombol tidak 'flicker' kembali ke posisi awal saat redirect
-    } catch (error) {
-      if (error.response) {
-        setError(error.response.data?.message || "Login gagal");
-      } else {
-        setError("Tidak dapat terhubung ke server");
-      }
-      setLoading(false); // Matikan loading di tombol jika error agar bisa diklik lagi
-      console.error("Login error:", error);
+    const email = formData.identifier.trim().toLowerCase();
+    if (email !== "demo@gmail.com" || formData.password !== "demo123") {
+      setError("Email atau password demo tidak sesuai.");
+      return;
     }
+
+    setLoading(true);
+    localStorage.setItem("user_role", "mahasiswa");
+    router.replace("/mahasiswa/dashboard");
   };
 
   return (
@@ -56,14 +38,7 @@ export default function LoginPage() {
                 {/* Logo Maskot */}
                 <div className="w-32 h-32 rounded-full bg-gradient-to-br from-blue-600 to-indigo-700 p-2 shadow-lg">
                   <div className="w-full h-full rounded-full bg-white flex items-center justify-center overflow-hidden">
-                    <img
-                      src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQE_V1CTLaPZtFPL2_WjnHARR-1XzkNbwkqvA&s"
-                      alt="Maskot STIKOM Banyuwangi"
-                      className="w-20 h-20 object-contain"
-                      onError={(e) => {
-                        e.target.src = `https://ui-avatars.com/api/?name=STIKOM+BW&background=3B82F6&color=fff&size=128`;
-                      }}
-                    />
+                    <span className="text-2xl font-bold text-blue-700">SB</span>
                   </div>
                 </div>
                 {/* Dekorasi */}
@@ -86,27 +61,25 @@ export default function LoginPage() {
             <div className="bg-gradient-to-r from-blue-600 to-indigo-700 px-6 py-4">
               <h2 className="text-lg font-semibold text-white text-center">
                 <i className="fas fa-sign-in-alt mr-2"></i>
-                Login ke Sistem
+                Masuk ke Pratinjau
               </h2>
             </div>
 
             {/* Form Content */}
             <form onSubmit={handleSubmit} className="p-6 space-y-5">
-              {/* Error Message */}
+              <p className="text-center text-xs text-gray-500">
+                Masuk menggunakan akun demo yang ditampilkan di bawah.
+              </p>
               {error && (
-                <div className="bg-red-50 border border-red-200 rounded-xl p-3">
-                  <div className="flex items-center text-red-700 text-sm">
-                    <i className="fas fa-exclamation-circle mr-2 text-red-500"></i>
-                    {error}
-                  </div>
-                </div>
+                <p role="alert" className="text-center text-sm text-red-600">
+                  {error}
+                </p>
               )}
-
               {/* Input Identifier */}
               <div className="space-y-2">
                 <label className="block text-sm font-medium text-gray-700">
                   <i className="fas fa-user mr-2 text-blue-600"></i>
-                  NIM / NIP
+                  Email
                 </label>
                 <div className="relative">
                   <input
@@ -114,7 +87,7 @@ export default function LoginPage() {
                     name="identifier"
                     value={formData.identifier}
                     onChange={handleChange}
-                    placeholder="Masukkan NIM atau NIP"
+                    placeholder="demo@gmail.com"
                     className="w-full px-4 py-3 pl-10 bg-white border border-gray-300 rounded-xl text-gray-900 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 focus:outline-none transition-all shadow-sm"
                     required
                     disabled={loading}
@@ -149,10 +122,9 @@ export default function LoginPage() {
                 <div className="flex items-start gap-2">
                   <i className="fas fa-info-circle text-blue-500 mt-0.5"></i>
                   <p className="text-xs text-blue-700">
-                    <span className="font-medium">Mahasiswa:</span> Gunakan NIM
+                    <span className="font-medium">Email:</span> demo@gmail.com
                     <br />
-                    <span className="font-medium">Admin/Dosen:</span> Gunakan
-                    NIP
+                    <span className="font-medium">Password:</span> demo123
                   </p>
                 </div>
               </div>

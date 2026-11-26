@@ -73,17 +73,7 @@ export default function EditMainForm({ isOpen, onClose, student, onSubmit }) {
       foto: null,
     });
 
-    // ✅ PREVIEW FOTO (AMAN + CACHE BUSTING CLIENT-ONLY)
-    if (student.foto_file_id) {
-      const baseUrl = `/api/proxy/mahasiswa/foto/${student.foto_file_id}`;
-      setPreview(`${baseUrl}?t=${Date.now()}`);
-    } else {
-      setPreview(
-        `https://ui-avatars.com/api/?name=${encodeURIComponent(
-          student.nama_mhs || "User"
-        )}`
-      );
-    }
+    setPreview(null);
   }, [student, isOpen]);
 
 
@@ -192,16 +182,17 @@ export default function EditMainForm({ isOpen, onClose, student, onSubmit }) {
           <div className="p-6 space-y-4">
             {/* FOTO */}
             <div className="flex flex-col items-center mb-4">
-              <img
-                src={
-                  preview ||
-                  `https://ui-avatars.com/api/?name=${encodeURIComponent(
-                    form.nama_mhs || "User"
-                  )}`
-                }
-                alt="Preview Foto"
-                className="w-24 h-24 rounded-full object-cover border-4 border-amber-100 shadow-sm mb-3"
-              />
+              {preview ? (
+                <img
+                  src={preview}
+                  alt="Preview Foto"
+                  className="w-24 h-24 rounded-full object-cover border-4 border-amber-100 shadow-sm mb-3"
+                />
+              ) : (
+                <div className="w-24 h-24 rounded-full border-4 border-amber-100 shadow-sm mb-3 bg-amber-50 text-amber-700 flex items-center justify-center text-2xl font-semibold">
+                  {form.nama_mhs?.slice(0, 2).toUpperCase() || "M"}
+                </div>
+              )}
               <input
                 type="file"
                 accept="image/*"

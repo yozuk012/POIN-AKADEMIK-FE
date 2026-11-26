@@ -7,7 +7,7 @@ import Cards from "./components/Cards";
 import BarChartAngkatan from "./components/GrafikBar";
 import PieChartKegiatan from "./components/GrafikChart";
 
-import api from "@/app/api/axios";
+import api from "@/app/previewClient";
 
 export default function AdminPage() {
   const [loading, setLoading] = useState(true);

@@ -6,7 +6,6 @@ import "@fortawesome/fontawesome-free/css/all.min.css";
 export default function Header({ mahasiswa }) {
   const [isVisible, setIsVisible] = useState(false);
   const [patternPositions, setPatternPositions] = useState([]);
-  const [fotoSrc, setFotoSrc] = useState(null);
 
 
   if (!mahasiswa) return null;
@@ -30,18 +29,6 @@ export default function Header({ mahasiswa }) {
     setPatternPositions(positions);
   }, []);
 
-
-  const baseFotoUrl = mahasiswa.foto_file_id
-    ? `${process.env.NEXT_PUBLIC_API_URL}/api/mahasiswa/foto/${mahasiswa.foto_file_id}`
-    : null;
-
-  useEffect(() => {
-    if (baseFotoUrl) {
-      setFotoSrc(`${baseFotoUrl}?t=${Date.now()}`);
-    } else {
-      setFotoSrc(null);
-    }
-  }, [baseFotoUrl]);
 
   const poin = mahasiswa.total_poin || 0;
   const targetPoin = mahasiswa.target_poin || 50;
@@ -118,31 +105,9 @@ export default function Header({ mahasiswa }) {
       </div>
 
       <div className="relative z-10 flex-shrink-0">
-        {fotoSrc ? (
-          <img
-            src={
-              fotoSrc
-                ? `/api/proxy/mahasiswa/foto/${mahasiswa.foto_file_id}?t=${Date.now()}`
-                : `https://ui-avatars.com/api/?name=${encodeURIComponent(
-                    mahasiswa.nama_mhs,
-                  )}&background=3B82F6&color=fff`
-            }
-            alt="Foto Mahasiswa"
-            className="w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full object-cover shadow-lg border-4 border-white transition-transform duration-300 hover:scale-105"
-            loading="lazy"
-            decoding="async"
-            onError={(e) => {
-              e.currentTarget.onerror = null; // cegah loop
-              e.currentTarget.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(
-                mahasiswa.nama_mhs,
-              )}&background=3B82F6&color=fff`;
-            }}
-          />
-        ) : (
-          <div className="w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full bg-gray-300 text-white flex items-center justify-center text-xl sm:text-2xl md:text-3xl font-bold border-4 border-white shadow-lg">
-            {getInitials(mahasiswa.nama_mhs)}
-          </div>
-        )}
+        <div className="w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full bg-gray-300 text-white flex items-center justify-center text-xl sm:text-2xl md:text-3xl font-bold border-4 border-white shadow-lg">
+          {getInitials(mahasiswa.nama_mhs)}
+        </div>
 
         {/* BADGE */}
         <div

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, useCallback } from "react";
-import api from "@/app/api/axios";
+import api from "@/app/previewClient";
 import usePaginationFilter from "@/app/hooks/usePaginationFilter";
 
 export default function useKlaimKegiatan() {
@@ -45,7 +45,6 @@ export default function useKlaimKegiatan() {
   // HELPERS
   // ==========================
   const getErrorMessage = (err) => {
-    // axios error format (umum)
     const status = err?.response?.status;
     const serverMsg =
       err?.response?.data?.message ||

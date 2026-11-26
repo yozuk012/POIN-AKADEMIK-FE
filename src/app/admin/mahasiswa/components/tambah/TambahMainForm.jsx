@@ -1,6 +1,6 @@
 "use client";
 import React, { useState, useRef, useEffect } from "react";
-import api from "@/app/api/axios";
+import api from "@/app/previewClient";
 import { useToast } from "@/components/Toats";
 
 import TabsNav from "./TabsNav";

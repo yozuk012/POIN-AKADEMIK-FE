@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import api from "@/app/api/axios";
+import api from "@/app/previewClient";
 
 export default function useMahasiswa() {
   const [mahasiswa, setMahasiswa] = useState(null);

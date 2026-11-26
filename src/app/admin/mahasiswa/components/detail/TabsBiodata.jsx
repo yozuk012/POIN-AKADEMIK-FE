@@ -9,26 +9,9 @@ export default function TabsBiodata({ student }) {
         {/* ======================== FOTO PROFIL + POIN ======================== */}
         <div className="flex flex-col items-center lg:items-start">
           <div className="relative">
-            <img
-              src={
-                student.foto_file_id
-                  ? `/api/proxy/mahasiswa/foto/${student.foto_file_id}?t=${
-                      student.updated_at || Date.now()
-                    }`
-                  : `https://ui-avatars.com/api/?name=${encodeURIComponent(
-                      student.nama_mhs
-                    )}&background=3B82F6&color=fff`
-              }
-              alt={student.nama_mhs}
-              loading="lazy"
-              decoding="async"
-              className="w-32 h-32 rounded-2xl object-cover border-4 border-white shadow-lg"
-              onError={(e) => {
-                e.currentTarget.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(
-                  student.nama_mhs
-                )}&background=3B82F6&color=fff`;
-              }}
-            />
+            <div className="w-32 h-32 rounded-2xl border-4 border-white shadow-lg bg-blue-100 text-blue-700 flex items-center justify-center text-3xl font-semibold">
+              {student.nama_mhs?.slice(0, 2).toUpperCase() || "M"}
+            </div>
 
             {/* Badge Poin */}
             <div className="absolute -bottom-3 left-1/2 transform -translate-x-1/2">

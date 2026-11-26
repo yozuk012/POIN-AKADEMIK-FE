@@ -9,8 +9,6 @@ export default function TableDesktop({
   onEdit,
   onDelete,
 }) {
-  const API_URL = process.env.NEXT_PUBLIC_API_URL;
-
   return (
     <>
       <style jsx>{`
@@ -122,26 +120,9 @@ export default function TableDesktop({
                 </td>
 
                 <td className="px-4 py-2">
-                  <img
-                    src={
-                      student.foto_file_id
-                        ? `/api/proxy/mahasiswa/foto/${
-                            student.foto_file_id
-                          }?t=${student.updated_at || student.id_mhs}`
-                        : `https://ui-avatars.com/api/?name=${encodeURIComponent(
-                            student.nama_mhs
-                          )}`
-                    }
-                    alt="Foto Mahasiswa"
-                    loading="lazy"
-                    decoding="async"
-                    className="w-12 h-12 object-cover rounded-full bg-gray-200"
-                    onError={(e) => {
-                      e.currentTarget.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(
-                        student.nama_mhs
-                      )}`;
-                    }}
-                  />
+                  <div className="w-12 h-12 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center font-semibold">
+                    {student.nama_mhs?.slice(0, 2).toUpperCase() || "M"}
+                  </div>
                 </td>
 
                 <td className="px-3 py-2">

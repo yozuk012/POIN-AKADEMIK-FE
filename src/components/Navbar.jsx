@@ -1,29 +1,14 @@
 "use client";
 
 import React, { useState } from "react";
-import api from "@/app/api/axios";
 
 export default function Navbar({ toggleSidebar, role = "default" }) {
   const [showTooltip, setShowTooltip] = useState(false);
-  const [loading, setLoading] = useState(false);
 
-  const handleLogout = async () => {
-    try {
-      setLoading(true);
-
-      // ✅ BENAR: TANPA /api
-      await api.post("/auth/logout");
-
-      localStorage.removeItem("user_role");
-      localStorage.removeItem("user");
-
-      window.location.href = "/auth";
-    } catch (err) {
-      console.error("Logout error:", err);
-      alert("Gagal logout, coba refresh halaman.");
-    } finally {
-      setLoading(false);
-    }
+  const handleLogout = () => {
+    localStorage.removeItem("user_role");
+    localStorage.removeItem("user");
+    window.location.href = "/auth";
   };
 
   const getTitle = () => {
@@ -49,14 +34,13 @@ export default function Navbar({ toggleSidebar, role = "default" }) {
       <div className="relative">
         <button
           onClick={handleLogout}
-          disabled={loading}
           onMouseEnter={() => setShowTooltip(true)}
           onMouseLeave={() => setShowTooltip(false)}
           className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs text-red-600 hover:bg-red-50 rounded-md border border-red-100 hover:border-red-200 disabled:opacity-50"
         >
           <i className="fas fa-sign-out-alt text-xs"></i>
           <span className="hidden sm:inline">
-            {loading ? "Logout..." : "Logout"}
+            Logout
           </span>
         </button>
 

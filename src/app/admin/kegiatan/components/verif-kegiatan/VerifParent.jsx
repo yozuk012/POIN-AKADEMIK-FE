@@ -17,43 +17,11 @@ export default function VerifParent({ isOpen, onClose, claim, onSaveStatus }) {
   const [status, setStatus] = useState("Diajukan");
   const [catatan, setCatatan] = useState("");
   const [saving, setSaving] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
-  const [fileAvailable, setFileAvailable] = useState(null); // null = belum dicek
 
   const mahasiswa = claim?.mahasiswa || {};
   const master = claim?.masterPoin || {};
   const kegiatan = claim || {};
   const dbStatus = claim?.status;
-
-  /* =================== RESPONSIVE DETECTION =================== */
-  useEffect(() => {
-    const checkMobile = () => setIsMobile(window.innerWidth < 768);
-    checkMobile();
-    window.addEventListener("resize", checkMobile);
-
-    return () => window.removeEventListener("resize", checkMobile);
-  }, []);
-
-
-  useEffect(() => {
-    if (!claim?.id) return;
-
-    const checkFile = async () => {
-      const klaimId = claim.id;
-      const url = `/api/proxy/klaim/${klaimId}/bukti`;
-
-      try {
-        const res = await fetch(url, { method: "HEAD" }); // HEAD cukup untuk cek ada/tidak
-        setFileAvailable(res.ok);
-      } catch (err) {
-        setFileAvailable(false);
-      }
-    };
-
-    checkFile();
-  }, [claim]);
-
-
 
   /* =================== STATUS LOGIC =================== */
   const statusEditable = !["Disetujui", "Ditolak", "Revisi"].includes(dbStatus);
@@ -167,117 +135,6 @@ export default function VerifParent({ isOpen, onClose, claim, onSaveStatus }) {
     }
   };
 
-  /* =================== FILE URL =================== */
-  const getFileUrl = (filename) => {
-    if (!filename) return null;
-    const base = process.env.NEXT_PUBLIC_API_URL;
-
-    if (filename.startsWith("http")) return filename;
-    if (filename.startsWith("/")) return base + filename;
-
-    return `${base}/uploads/${filename}`;
-  };
-
-  /* =================== FILE PREVIEW =================== */
-  const renderBuktiKegiatan = () => {
-    const klaimId = kegiatan.id;
-
-    // ===== CASE: KLAIM TIDAK ADA =====
-    if (!klaimId) {
-      return (
-        <div className="bg-gray-50 border rounded-lg p-6 text-center">
-          <p className="text-sm text-gray-500">Tidak ada bukti kegiatan</p>
-        </div>
-      );
-    }
-
-    // ===== CASE: FILE SEDANG DICEK =====
-    if (fileAvailable === null) {
-      return (
-        <div className="bg-gray-50 border rounded-lg p-6 text-center">
-          <p className="text-sm text-gray-500">Memeriksa bukti kegiatan...</p>
-        </div>
-      );
-    }
-
-    // ===== CASE: FILE TIDAK ADA =====
-    if (fileAvailable === false) {
-      return (
-        <div className="bg-gray-50 border rounded-lg p-6 text-center">
-          <p className="text-sm text-gray-500">Tidak ada bukti kegiatan</p>
-        </div>
-      );
-    }
-
-    // ===== CASE: FILE ADA =====
-    const base = process.env.NEXT_PUBLIC_API_URL;
-    const url = `/api/proxy/klaim/${klaimId}/bukti`;
-
-    const handleOpenInNewTab = () => {
-      window.open(url, "_blank", "noopener,noreferrer");
-    };
-
-    const handleDownload = () => {
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = `bukti-klaim-${klaimId}`;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-    };
-
-    return (
-      <div className="space-y-4">
-        {/* INFO */}
-        <div className="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg p-4 border border-blue-200">
-          <div className="flex items-center gap-3">
-            <div className="bg-white p-2 rounded-lg shadow-sm border">
-              <i className="fas fa-file text-blue-600 text-xl"></i>
-            </div>
-            <div>
-              <p className="text-sm font-semibold text-gray-800">
-                Bukti Kegiatan
-              </p>
-              <p className="text-xs text-gray-500">
-                File tersimpan aman (Google Drive)
-              </p>
-            </div>
-          </div>
-
-          <div className="flex gap-2 mt-4">
-            <button
-              onClick={handleOpenInNewTab}
-              className="flex-1 px-4 py-2 bg-blue-600 text-white rounded-lg text-sm"
-            >
-              <i className="fas fa-external-link-alt mr-2"></i>
-              Buka
-            </button>
-
-            <button
-              onClick={handleDownload}
-              className="flex-1 px-4 py-2 bg-green-600 text-white rounded-lg text-sm"
-            >
-              <i className="fas fa-download mr-2"></i>
-              Unduh
-            </button>
-          </div>
-        </div>
-
-        {/* PREVIEW */}
-        {!isMobile && (
-          <iframe src={url} className="w-full h-[420px] border rounded-lg" />
-        )}
-
-        {isMobile && (
-          <p className="text-sm text-gray-500 text-center">
-            Preview tersedia di desktop
-          </p>
-        )}
-      </div>
-    );
-  };
-
-
   /* =================== CATATAN CHANGE =================== */
   const handleCatatanChange = (e) => setCatatan(e.target.value.toUpperCase());
 
@@ -329,7 +186,7 @@ export default function VerifParent({ isOpen, onClose, claim, onSaveStatus }) {
           )}
 
           {activeTab === "bukti" && (
-            <TabsBukti renderBuktiKegiatan={renderBuktiKegiatan} />
+            <TabsBukti />
           )}
         </div>
 

@@ -1,24 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
-
 export default function KopHeaderCV({ biodata }) {
   if (!biodata) return null;
 
-  const { nama_mhs, email, tlp_saya, foto_file_id } = biodata;
-
-  // ✅ FIX: JANGAN DOUBLE /api
-  const baseFotoUrl = foto_file_id
-    ? `/api/proxy/mahasiswa/foto/${foto_file_id}`
-    : null;
-
-  const [fotoSrc, setFotoSrc] = useState(baseFotoUrl);
-
-  useEffect(() => {
-    if (baseFotoUrl) {
-      setFotoSrc(`${baseFotoUrl}?t=${Date.now()}`);
-    }
-  }, [baseFotoUrl]);
+  const { nama_mhs, email, tlp_saya } = biodata;
 
   return (
     <>
@@ -28,21 +13,7 @@ export default function KopHeaderCV({ biodata }) {
 
       <div className="profile-header flex items-start gap-6 no-break mt-4">
         <div className="w-[100px] h-[130px] border border-gray-400 rounded-md overflow-hidden bg-white flex items-center justify-center">
-          {fotoSrc ? (
-            <img
-              src={fotoSrc}
-              className="w-full h-full object-cover"
-              alt={`Foto ${nama_mhs}`}
-              onError={(e) => {
-                e.currentTarget.onerror = null;
-                e.currentTarget.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(
-                  nama_mhs || "Mahasiswa"
-                )}`;
-              }}
-            />
-          ) : (
-            <div className="text-gray-400 text-xs">No Photo</div>
-          )}
+          <div className="text-gray-400 text-xs">No Photo</div>
         </div>
 
         <div className="flex-1">

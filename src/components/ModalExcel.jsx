@@ -3,7 +3,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { useToast } from "@/components/Toats";
-import api from "@/app/api/axios";
+import api from "@/app/previewClient";
 
 export default function ModalImportExcel({
   isOpen,
