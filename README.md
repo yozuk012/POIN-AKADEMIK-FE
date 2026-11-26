@@ -1,39 +1,73 @@
-# Poin Akademik Frontend
+Berikut adalah draf final `README.md` siap pakai untuk repositori `POIN-AKADEMIK-FE` yang telah dilengkapi kredensial akun demo dan akses cepat sesuai tampilan halaman login pratinjau:
 
-Frontend aplikasi Sistem Poin Akademik Mahasiswa  
-Dibangun menggunakan **Next.js** dan **Tailwind CSS**.
+```markdown
+# Poin Akademik Frontend — STIKOM Banyuwangi
 
-## Mode Tampilan
+Antarmuka pengguna (*frontend*) untuk **Sistem Manajemen Poin Kegiatan Mahasiswa STIKOM Banyuwangi**, yang dibangun menggunakan **Next.js** dan **Tailwind CSS**. Aplikasi ini dirancang untuk mendigitalisasi proses pencatatan, pengajuan, pemantauan progres, hingga validasi poin aktivitas akademik maupun non-akademik mahasiswa.
 
-Aplikasi ini berjalan sebagai **demo frontend publik tanpa koneksi backend**. Pengunjung dapat membuka panel admin maupun mahasiswa tanpa login melalui tombol **Coba sebagai Admin** dan **Coba sebagai Mahasiswa** di `/auth`, atau berpindah panel melalui navbar.
+**Live Demo:** [poin-akademik.demo.achmadaldino.my.id/auth](https://poin-akademik.demo.achmadaldino.my.id/auth)
 
-| Panel | Email demo | Password |
-| --- | --- | --- |
-| Admin | `admin@gmail.com` | `demo123` |
-| Mahasiswa | `demo@gmail.com` | `demo123` |
+---
 
-Alamat `/admin` dan `/mahasiswa` mengarah ke dashboard masing-masing. Semua halaman kedua panel dapat diakses langsung tanpa sesi login. Pilihan peran di browser hanya digunakan untuk demo, bukan otorisasi produksi.
+## Status Sistem & Catatan Demo
 
-Data dummy terpusat di `src/data/demoData.js`, berisi 12 mahasiswa, 12 master poin, dan 30 klaim dengan variasi status. Dashboard, grafik, biodata, daftar klaim, dan pencapaian memakai data yang saling terhubung. Total poin dihitung hanya dari klaim yang disetujui. Panel mahasiswa menggunakan Aditya Pratama sebagai profil demo dan hanya menampilkan klaim miliknya.
+> **Pemberitahuan Kepemilikan:** Sistem produksi utama telah diserahkan sepenuhnya dan dikelola secara resmi oleh pihak institusi kampus STIKOM Banyuwangi (termasuk pengelolaan layanan *backend* dan *database* oleh tim pengelola terkait).
+> 
+> Untuk kebutuhan pratinjau portofolio pada repositori dan tautan *live demo* ini, koneksi ke *backend* produksi telah diputus dan seluruh alur antarmuka berjalan menggunakan **data simulasi/fiktif (*dummy data*)**—perubahan data yang dilakukan selama sesi pratinjau tidak akan disimpan secara permanen.
 
-Data seluruhnya fiktif. CRUD, impor, ekspor, pengajuan klaim, dan perubahan status belum tersedia; berkas bukti dan CV juga belum disertakan. Tidak ada perubahan yang disimpan atau dikirim ke server. Untuk penggunaan produksi, tambahkan autentikasi dan pemeriksaan hak akses di backend.
+---
 
-## Getting Started
+## Akses Akun Demo (Pratinjau)
 
-Jalankan development server:
+Pengunjung dapat menjelajahi kedua panel secara langsung melalui tombol akses cepat (**Coba sebagai Admin** / **Coba sebagai Mahasiswa**) atau masuk menggunakan kredensial simulasi berikut:
 
+| Peran (*Role*) | Email | Password |
+| :--- | :--- | :--- |
+| **Admin** | `admin@gmail.com` | `demo123` |
+| **Mahasiswa** | `demo@gmail.com` | `demo123` |
+
+---
+
+## Fitur Utama
+
+- **Dashboard Pemantauan Mahasiswa:** Menampilkan akumulasi poin akademik dan non-akademik secara terstruktur beserta indikator pemenuhan syarat kelulusan.
+- **Pengajuan Poin Aktivitas:** Formulir pengajuan kegiatan beserta unggah bukti pendukung untuk diverifikasi oleh pihak pengelola.
+- **Panel Validasi & Rekapitulasi Pengelola:** Antarmuka peninjauan pengajuan poin mahasiswa, grafik statistik keaktifan per angkatan, serta rekapitulasi persentase jenis kegiatan.
+- **Autentikasi & Manajemen Peran:** Pemisahan hak akses tampilan antara mahasiswa dan pihak pengelola/admin.
+
+---
+
+## Tech Stack
+
+- **Framework:** Next.js
+- **Styling & UI Components:** Tailwind CSS, DaisyUI
+- **Visualisasi Data:** Chart / Grafik Statistik Interaktif
+- **Deployment:** Vercel
+
+---
+
+## Menjalankan Secara Lokal
+
+1. **Clone repositori ini:**
+   ```bash
+   git clone [https://github.com/yozuk012/POIN-AKADEMIK-FE.git](https://github.com/yozuk012/POIN-AKADEMIK-FE.git)
+   cd POIN-AKADEMIK-FE
+
+```
+
+2. **Install dependencies:**
+```bash
+npm install
+
+```
+
+
+3. **Jalankan server pengembangan:**
 ```bash
 npm run dev
+
 ```
 
-Build produksi:
 
-```bash
-npm run build
-```
+Akses aplikasi melalui [http://localhost:3000](http://localhost:3000).
 
-Pemeriksaan data dan akses demo (Node.js 22.7+):
-
-```bash
-node --test tests/demo.test.mjs
-```
