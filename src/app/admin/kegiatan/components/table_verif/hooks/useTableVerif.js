@@ -110,7 +110,7 @@ export default function useTableVerif() {
       await api.patch(`/klaim/${id}/status`, { status, catatan });
 
       setClaims((prev) =>
-        prev.map((c) => (c.id_klaim === id ? { ...c, status, catatan } : c)),
+        prev.map((c) => (c.id === id ? { ...c, status, catatan } : c)),
       );
 
     
@@ -120,7 +120,8 @@ export default function useTableVerif() {
         message: "Gagal memperbarui status",
         type: "danger",
       });
-      fetchVerif();
+      await fetchVerif();
+      throw err;
     }
   };
 

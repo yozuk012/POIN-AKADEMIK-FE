@@ -1,6 +1,7 @@
 "use client";
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
+import { authenticateDemo, demoAccounts, getDemoDashboard, setDemoRole } from "@/app/demoAuth";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -16,15 +17,19 @@ export default function LoginPage() {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    const email = formData.identifier.trim().toLowerCase();
-    if (email !== "demo@gmail.com" || formData.password !== "demo123") {
+    const role = authenticateDemo(formData.identifier, formData.password);
+    if (!role) {
       setError("Email atau password demo tidak sesuai.");
       return;
     }
 
+    enterDemo(role);
+  };
+
+  const enterDemo = (role) => {
     setLoading(true);
-    localStorage.setItem("user_role", "mahasiswa");
-    router.replace("/mahasiswa/dashboard");
+    setDemoRole(role);
+    router.replace(getDemoDashboard(role));
   };
 
   return (
@@ -68,23 +73,47 @@ export default function LoginPage() {
             {/* Form Content */}
             <form onSubmit={handleSubmit} className="p-6 space-y-5">
               <p className="text-center text-xs text-gray-500">
-                Masuk menggunakan akun demo yang ditampilkan di bawah.
+                Jelajahi kedua panel tanpa login atau gunakan akun demo di bawah.
               </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button
+                  type="button"
+                  disabled={loading}
+                  onClick={() => enterDemo("admin")}
+                  className="min-h-12 rounded-xl border border-blue-200 bg-blue-50 px-3 py-3 text-sm font-medium text-blue-700 hover:bg-blue-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600 disabled:opacity-50"
+                >
+                  Coba sebagai Admin
+                </button>
+                <button
+                  type="button"
+                  disabled={loading}
+                  onClick={() => enterDemo("mahasiswa")}
+                  className="min-h-12 rounded-xl border border-indigo-200 bg-indigo-50 px-3 py-3 text-sm font-medium text-indigo-700 hover:bg-indigo-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-600 disabled:opacity-50"
+                >
+                  Coba sebagai Mahasiswa
+                </button>
+              </div>
               {error && (
-                <p role="alert" className="text-center text-sm text-red-600">
+                <p id="login-error" role="alert" className="text-center text-sm text-red-600">
                   {error}
                 </p>
               )}
               {/* Input Identifier */}
               <div className="space-y-2">
-                <label className="block text-sm font-medium text-gray-700">
+                <label htmlFor="identifier" className="block text-sm font-medium text-gray-700">
                   <i className="fas fa-user mr-2 text-blue-600"></i>
                   Email
                 </label>
                 <div className="relative">
                   <input
-                    type="text"
+                    id="identifier"
+                    type="email"
                     name="identifier"
+                    autoComplete="username"
+                    autoCapitalize="none"
+                    spellCheck={false}
+                    aria-invalid={Boolean(error)}
+                    aria-describedby={error ? "login-error" : undefined}
                     value={formData.identifier}
                     onChange={handleChange}
                     placeholder="demo@gmail.com"
@@ -98,14 +127,18 @@ export default function LoginPage() {
 
               {/* Input Password */}
               <div className="space-y-2">
-                <label className="block text-sm font-medium text-gray-700">
+                <label htmlFor="password" className="block text-sm font-medium text-gray-700">
                   <i className="fas fa-lock mr-2 text-blue-600"></i>
                   Password
                 </label>
                 <div className="relative">
                   <input
                     type="password"
+                    id="password"
                     name="password"
+                    autoComplete="current-password"
+                    aria-invalid={Boolean(error)}
+                    aria-describedby={error ? "login-error" : undefined}
                     value={formData.password}
                     onChange={handleChange}
                     placeholder="Masukkan password"
@@ -121,11 +154,18 @@ export default function LoginPage() {
               <div className="bg-blue-50 border border-blue-200 rounded-xl p-3">
                 <div className="flex items-start gap-2">
                   <i className="fas fa-info-circle text-blue-500 mt-0.5"></i>
-                  <p className="text-xs text-blue-700">
-                    <span className="font-medium">Email:</span> demo@gmail.com
-                    <br />
-                    <span className="font-medium">Password:</span> demo123
-                  </p>
+                  <div className="space-y-2 text-xs text-blue-700">
+                    {demoAccounts.map((account) => (
+                      <p key={account.role}>
+                        <span className="font-medium">
+                          {account.role === "admin" ? "Admin" : "Mahasiswa"}:
+                        </span>{" "}
+                        {account.email}
+                      </p>
+                    ))}
+                    <p><span className="font-medium">Password kedua akun:</span> demo123</p>
+                    <p>Demo publik dengan data fiktif. Perubahan data tidak disimpan.</p>
+                  </div>
                 </div>
               </div>
 

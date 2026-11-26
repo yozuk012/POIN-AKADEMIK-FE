@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useCallback } from "react";
 import api from "@/app/previewClient";
+import { demoStudent } from "@/data/demoData";
 import usePaginationFilter from "@/app/hooks/usePaginationFilter";
 
 export default function useKlaimKegiatan() {
@@ -72,7 +73,9 @@ export default function useKlaimKegiatan() {
       setLoading(true);
       setError(null); // ✅ reset error sebelum fetch
 
-      const res = await api.get("/klaim");
+      const res = await api.get("/klaim", {
+        params: { mahasiswa_id: demoStudent.id_mhs },
+      });
       const serverData = Array.isArray(res.data)
         ? res.data
         : res.data?.data || [];

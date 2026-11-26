@@ -42,7 +42,7 @@ export default function UserLayout({ children }) {
             isDropdownOpen={isDropdownOpen}
             toggleDropdown={toggleDropdown}
             toggleSidebar={toggleSidebar}
-            role="user"
+            role="mahasiswa"
             userName="Mahasiswa Aktif"
           />
 

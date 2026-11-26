@@ -1,26 +1,30 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { clearDemoSession, getDemoDashboard, setDemoRole } from "@/app/demoAuth";
 
 export default function Navbar({ toggleSidebar, role = "default" }) {
   const [showTooltip, setShowTooltip] = useState(false);
+  const router = useRouter();
+  const otherRole = role === "admin" ? "mahasiswa" : "admin";
 
   const handleLogout = () => {
-    localStorage.removeItem("user_role");
-    localStorage.removeItem("user");
-    window.location.href = "/auth";
+    clearDemoSession();
+    router.replace("/auth");
   };
 
   const getTitle = () => {
     if (role === "admin") return "Dashboard Admin";
-    if (role === "user") return "Dashboard Mahasiswa";
+    if (role === "mahasiswa" || role === "user") return "Dashboard Mahasiswa";
     return "Dashboard";
   };
 
   return (
-    <header className="flex items-center justify-between bg-white border-b px-3 py-2 shadow-sm sticky top-0 z-20">
+    <header className="flex flex-wrap items-center justify-between gap-2 bg-white border-b px-3 py-2 shadow-sm sticky top-0 z-20">
       <div className="flex items-center space-x-2">
-        <button className="md:hidden text-blue-700" onClick={toggleSidebar}>
+        <button type="button" aria-label="Buka menu navigasi" className="md:hidden text-blue-700" onClick={toggleSidebar}>
           <i className="fas fa-bars text-xl"></i>
         </button>
 
@@ -31,8 +35,20 @@ export default function Navbar({ toggleSidebar, role = "default" }) {
       </div>
 
       {/* Logout */}
-      <div className="relative">
+      <div className="relative flex flex-wrap items-center gap-2">
+        <span className="rounded-full bg-amber-50 px-2 py-1 text-xs font-medium text-amber-800">
+          Demo publik
+        </span>
+        <Link
+          href={getDemoDashboard(otherRole)}
+          onClick={() => setDemoRole(otherRole)}
+          className="rounded-md border border-blue-200 px-2.5 py-2 text-xs font-medium text-blue-700 hover:bg-blue-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600"
+        >
+          {otherRole === "admin" ? "Ke Panel Admin" : "Ke Panel Mahasiswa"}
+        </Link>
         <button
+          type="button"
+          aria-label="Keluar Demo"
           onClick={handleLogout}
           onMouseEnter={() => setShowTooltip(true)}
           onMouseLeave={() => setShowTooltip(false)}
@@ -40,13 +56,13 @@ export default function Navbar({ toggleSidebar, role = "default" }) {
         >
           <i className="fas fa-sign-out-alt text-xs"></i>
           <span className="hidden sm:inline">
-            Logout
+            Keluar Demo
           </span>
         </button>
 
         {showTooltip && (
           <div className="absolute right-0 top-full mt-1 px-2 py-1 bg-gray-800 text-white text-xs rounded shadow sm:hidden">
-            Logout
+            Keluar Demo
           </div>
         )}
       </div>

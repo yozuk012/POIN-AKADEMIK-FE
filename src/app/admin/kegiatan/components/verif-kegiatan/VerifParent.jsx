@@ -186,7 +186,13 @@ export default function VerifParent({ isOpen, onClose, claim, onSaveStatus }) {
           )}
 
           {activeTab === "bukti" && (
-            <TabsBukti />
+            <TabsBukti
+              renderBuktiKegiatan={() => (
+                <p className="rounded-lg border border-gray-200 bg-gray-50 p-6 text-center text-sm text-gray-500">
+                  Klaim ini menggunakan data dummy. Berkas bukti tidak disertakan dalam demo.
+                </p>
+              )}
+            />
           )}
         </div>
 
