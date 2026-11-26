@@ -1,6 +1,4 @@
-Berikut adalah draf final `README.md` siap pakai untuk repositori `POIN-AKADEMIK-FE` yang telah dilengkapi kredensial akun demo dan akses cepat sesuai tampilan halaman login pratinjau:
 
-```markdown
 # Poin Akademik Frontend — STIKOM Banyuwangi
 
 Antarmuka pengguna (*frontend*) untuk **Sistem Manajemen Poin Kegiatan Mahasiswa STIKOM Banyuwangi**, yang dibangun menggunakan **Next.js** dan **Tailwind CSS**. Aplikasi ini dirancang untuk mendigitalisasi proses pencatatan, pengajuan, pemantauan progres, hingga validasi poin aktivitas akademik maupun non-akademik mahasiswa.
